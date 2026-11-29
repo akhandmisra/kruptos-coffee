@@ -38,10 +38,11 @@ export default async function ShopPage({
       ? products.filter((p) => p.category === "equipment")
       : products;
 
-  // On the Coffee tab, the current 1st-drop/flagship gets a big spotlight
-  // above the grid instead of sitting in it as just another card.
+  // The current 1st-drop/flagship gets a big spotlight above the grid on
+  // the "All" tab and the Coffee tab — Equipment/Merch just show their
+  // regular grid, unchanged.
   const heroProduct =
-    category === "coffee"
+    category === "coffee" || !category
       ? filtered.find((p) => p.handle === COFFEE_HERO_HANDLE)
       : undefined;
   const gridProducts = heroProduct
