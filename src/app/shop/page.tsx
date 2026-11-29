@@ -1,6 +1,11 @@
 import { getAllProducts } from "@/lib/products";
 import { ProductGrid } from "@/components/product-grid";
+import { CoffeeHero } from "@/components/coffee-hero";
 import Link from "next/link";
+
+// Handle of the coffee that gets the big hero spot on the Coffee tab —
+// change this when the current 1st-drop/flagship changes.
+const COFFEE_HERO_HANDLE = "paradise";
 
 export const metadata = {
   title: "Shop Specialty Coffee Beans, Grinders & Brewing Gear",
@@ -22,6 +27,16 @@ export default async function ShopPage({
       : category === "equipment"
       ? products.filter((p) => p.category === "equipment")
       : products;
+
+  // On the Coffee tab, the current 1st-drop/flagship gets a big spotlight
+  // above the grid instead of sitting in it as just another card.
+  const heroProduct =
+    category === "coffee"
+      ? filtered.find((p) => p.handle === COFFEE_HERO_HANDLE)
+      : undefined;
+  const gridProducts = heroProduct
+    ? filtered.filter((p) => p.handle !== COFFEE_HERO_HANDLE)
+    : filtered;
 
   const tabs = [
     { label: "All", value: undefined },
@@ -58,7 +73,10 @@ export default async function ShopPage({
       </div>
 
       <div className="mt-10">
-        <ProductGrid products={filtered} />
+        {heroProduct && (
+          <CoffeeHero product={heroProduct} badge="1st Drop · 30 Packets Only" />
+        )}
+        <ProductGrid products={gridProducts} />
       </div>
     </div>
   );
