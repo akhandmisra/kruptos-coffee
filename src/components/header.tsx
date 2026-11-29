@@ -8,8 +8,6 @@ const NAV_LINKS = [
   { href: "/coffee-equipment-supplier", label: "Equipment" },
   { href: "/coffee-machine-rental", label: "Rent a Machine" },
   { href: "/wholesale", label: "Wholesale" },
-  { href: "/journal", label: "Journal" },
-  { href: "/about", label: "The Genesis" },
   { href: "/contact", label: "Contact" },
 ];
 
