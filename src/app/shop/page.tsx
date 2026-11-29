@@ -7,6 +7,13 @@ import Link from "next/link";
 // change this when the current 1st-drop/flagship changes.
 const COFFEE_HERO_HANDLE = "paradise";
 
+// TEMP: while the catalog is intentionally limited to one current product,
+// restrict the whole Shop page (every tab) down to just this handle —
+// other products are untouched in Shopify and still work at their direct
+// /products/<handle> link, they just don't show up in this listing. Set
+// to null to bring the full catalog back into the Shop grid.
+const SHOP_LIMITED_TO_HANDLE: string | null = "paradise";
+
 export const metadata = {
   title: "Shop Specialty Coffee Beans, Grinders & Brewing Gear",
   description:
@@ -18,7 +25,10 @@ export default async function ShopPage({
   searchParams,
 }: PageProps<"/shop">) {
   const { category } = await searchParams;
-  const products = await getAllProducts();
+  const allProducts = await getAllProducts();
+  const products = SHOP_LIMITED_TO_HANDLE
+    ? allProducts.filter((p) => p.handle === SHOP_LIMITED_TO_HANDLE)
+    : allProducts;
   const filtered =
     category === "merch"
       ? products.filter((p) => p.category === "merch")
@@ -76,7 +86,9 @@ export default async function ShopPage({
         {heroProduct && (
           <CoffeeHero product={heroProduct} badge="1st Drop · 30 Packets Only" />
         )}
-        <ProductGrid products={gridProducts} />
+        {(!heroProduct || gridProducts.length > 0) && (
+          <ProductGrid products={gridProducts} />
+        )}
       </div>
     </div>
   );
