@@ -12,7 +12,7 @@ const COFFEE_HERO_HANDLE = "paradise";
 // other products are untouched in Shopify and still work at their direct
 // /products/<handle> link, they just don't show up in this listing. Set
 // to null to bring the full catalog back into the Shop grid.
-const SHOP_LIMITED_TO_HANDLE: string | null = "paradise";
+const SHOP_LIMITED_TO_HANDLE: string | null = null;
 
 export const metadata = {
   title: "Shop Specialty Coffee Beans, Grinders & Brewing Gear",
