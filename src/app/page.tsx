@@ -1,12 +1,25 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getAllProducts } from "@/lib/products";
 import { ProductGrid } from "@/components/product-grid";
+import { formatMoney } from "@/lib/format";
 
 export const metadata = { alternates: { canonical: "/" } };
 
+// Handle of the current limited drop to spotlight on the homepage. Set to
+// null once there's nothing this exclusive to call out.
+const LAUNCH_SPOTLIGHT_HANDLE = "paradise";
+
 export default async function HomePage() {
   const products = await getAllProducts();
-  const featured = products.filter((p) => p.category === "coffee").slice(0, 3);
+  const launch = LAUNCH_SPOTLIGHT_HANDLE
+    ? products.find((p) => p.handle === LAUNCH_SPOTLIGHT_HANDLE)
+    : undefined;
+  // Excluded from "Now Playing" below so it isn't shown twice — it already
+  // gets the big spotlight.
+  const featured = products
+    .filter((p) => p.category === "coffee" && p.handle !== LAUNCH_SPOTLIGHT_HANDLE)
+    .slice(0, 3);
   const gear = products.filter((p) => p.category === "equipment").slice(0, 3);
 
   return (
@@ -69,6 +82,69 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Launch spotlight */}
+      {launch && (
+        <section className="border-b border-bone/10 bg-ink-raised">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:grid-cols-2 sm:px-8 sm:py-24">
+            <div
+              className="relative aspect-square overflow-hidden rounded-sm sm:aspect-auto sm:min-h-[420px]"
+              style={{ background: launch.accent }}
+            >
+              {launch.image ? (
+                <Image
+                  src={launch.image.url}
+                  alt={launch.image.alt}
+                  fill
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center p-10 text-center">
+                  <span className="font-display text-5xl leading-[0.9] text-ink/85">
+                    {launch.title}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-col justify-center gap-5">
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-rust">
+                The 1st Drop · Strictly 30 Packets
+              </p>
+              <h2 className="font-display text-5xl leading-[0.9] text-bone sm:text-6xl">
+                {launch.title}.
+              </h2>
+              <p className="max-w-md font-sans text-base text-bone-dim sm:text-lg">
+                A Coldplay tribute and Kruptos&apos;s first exclusive
+                competition lot — an 86.25-cup, 100% Arabica Selection 13
+                from Mooleh Manay Estate, Coorg, natural process with
+                carbonic maceration, roasted light. Strawberry, guava, melon
+                and lychee up front; cranberry and bubblegum as it cools.
+              </p>
+              <p className="max-w-md font-sans text-sm text-bone-dim">
+                This is the rarest thing we&apos;ve ever bagged — thirty
+                packets, 250&nbsp;g whole beans only. Once they&apos;re gone,
+                the next drop opens as a waitlist, first come, first served.
+              </p>
+              <div className="mt-2 flex items-center gap-5">
+                <span className="font-mono text-lg text-bone">
+                  {formatMoney(
+                    launch.priceRange.minVariantPrice.amount,
+                    launch.priceRange.minVariantPrice.currencyCode
+                  )}
+                </span>
+                <Link
+                  href={`/products/${launch.handle}`}
+                  className="rounded-full bg-crema px-6 py-3 font-mono text-xs uppercase tracking-[0.25em] text-ink hover:opacity-90"
+                >
+                  Shop {launch.title}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Featured roasts */}
       <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
