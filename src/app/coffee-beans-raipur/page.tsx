@@ -2,7 +2,8 @@ import Link from "next/link";
 import { getAllProducts } from "@/lib/products";
 import type { Product } from "@/lib/products/types";
 import { ProductGrid } from "@/components/product-grid";
-import { contact, siteUrl } from "@/lib/site";
+import { CoffeeHero } from "@/components/coffee-hero";
+import { COFFEE_HERO_HANDLE, contact, siteUrl } from "@/lib/site";
 
 export const revalidate = 3600;
 
@@ -66,6 +67,14 @@ export default async function CoffeeBeansPage() {
     // Product source briefly unreachable — the rest of the page still renders.
   }
 
+  // Same "current drop" spotlight used on the Shop page's Coffee tab, so
+  // landing here (e.g. from the header's Coffee Beans link) also opens
+  // with the flagship coffee's own story instead of straight into a grid.
+  const heroCoffee = coffees.find((p) => p.handle === COFFEE_HERO_HANDLE);
+  const gridCoffees = heroCoffee
+    ? coffees.filter((p) => p.handle !== COFFEE_HERO_HANDLE)
+    : coffees;
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -110,11 +119,19 @@ export default async function CoffeeBeansPage() {
         </a>
       </div>
 
-      {coffees.length > 0 && (
+      {heroCoffee && (
         <section className="mt-20">
-          <h2 className="font-display text-4xl text-bone">Our coffees</h2>
+          <CoffeeHero product={heroCoffee} badge="1st Drop · 30 Packets Only" />
+        </section>
+      )}
+
+      {gridCoffees.length > 0 && (
+        <section className={heroCoffee ? "mt-14" : "mt-20"}>
+          <h2 className="font-display text-4xl text-bone">
+            {heroCoffee ? "More from the roastery" : "Our coffees"}
+          </h2>
           <div className="mt-8">
-            <ProductGrid products={coffees} />
+            <ProductGrid products={gridCoffees} />
           </div>
         </section>
       )}

@@ -8,6 +8,11 @@ export const BREWING_GADGETS_URL = "https://www.brewinggadgets.com";
 
 export const defaultOgImage = "/images/estate-banner.jpg";
 
+// Handle of the coffee that gets the big hero spotlight on the Shop page
+// and the Coffee Beans landing page — change this when the current
+// 1st-drop/flagship changes. Shared here so both pages always agree.
+export const COFFEE_HERO_HANDLE = "paradise";
+
 export const contact = {
   phone: "+91 9179241042",
   phoneHref: "tel:+919179241042",

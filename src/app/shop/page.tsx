@@ -1,12 +1,8 @@
 import { getAllProducts } from "@/lib/products";
 import { ProductGrid } from "@/components/product-grid";
-import { EQUIPMENT_CATEGORIES } from "@/lib/products/equipment-categories";
 import { CoffeeHero } from "@/components/coffee-hero";
+import { COFFEE_HERO_HANDLE } from "@/lib/site";
 import Link from "next/link";
-
-// Handle of the coffee that gets the big hero spot on the Coffee tab —
-// change this when the current 1st-drop/flagship changes.
-const COFFEE_HERO_HANDLE = "paradise";
 
 // TEMP: while the catalog is intentionally limited to one current product,
 // restrict the whole Shop page (every tab) down to just this handle —
@@ -25,13 +21,12 @@ export const metadata = {
 export default async function ShopPage({
   searchParams,
 }: PageProps<"/shop">) {
-  const { category, type } = await searchParams;
+  const { category } = await searchParams;
   const allProducts = await getAllProducts();
   const products = SHOP_LIMITED_TO_HANDLE
     ? allProducts.filter((p) => p.handle === SHOP_LIMITED_TO_HANDLE)
     : allProducts;
-
-  const byCategory =
+  const filtered =
     category === "merch"
       ? products.filter((p) => p.category === "merch")
       : category === "coffee"
@@ -39,15 +34,6 @@ export default async function ShopPage({
       : category === "equipment"
       ? products.filter((p) => p.category === "equipment")
       : products;
-
-  // Equipment-only sub-filter (espresso machines / grinders / kettles /
-  // brewing equipment / accessories), so the equipment tab isn't one
-  // undifferentiated pile of 80+ products.
-  const isEquipmentTab = category === "equipment";
-  const filtered =
-    isEquipmentTab && typeof type === "string"
-      ? byCategory.filter((p) => p.equipmentCategory === type)
-      : byCategory;
 
   // The current 1st-drop/flagship gets a big spotlight above the grid on
   // the "All" tab and the Coffee tab — Equipment/Merch just show their
@@ -67,12 +53,6 @@ export default async function ShopPage({
     { label: "Merch", value: "merch" },
   ];
 
-  // Only show sub-tabs for equipment groups that actually have products,
-  // so an empty bucket never renders a dead-end tab.
-  const equipmentSubTabs = EQUIPMENT_CATEGORIES.filter((c) =>
-    byCategory.some((p) => p.equipmentCategory === c.value)
-  );
-
   return (
     <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
       <p className="font-mono text-xs uppercase tracking-[0.25em] text-crema">
@@ -80,7 +60,7 @@ export default async function ShopPage({
       </p>
       <h1 className="mt-2 font-display text-5xl text-bone sm:text-6xl">Shop</h1>
 
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div className="mt-8 flex gap-3">
         {tabs.map((tab) => {
           const isActive = category === tab.value || (!category && !tab.value);
           const href = tab.value ? `/shop?category=${tab.value}` : "/shop";
@@ -99,37 +79,6 @@ export default async function ShopPage({
           );
         })}
       </div>
-
-      {isEquipmentTab && equipmentSubTabs.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-2 border-t border-bone/10 pt-4">
-          <Link
-            href="/shop?category=equipment"
-            className={`rounded-full border px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] ${
-              !type
-                ? "border-crema/70 bg-crema/10 text-crema"
-                : "border-bone/15 text-bone-dim/80 hover:border-bone/40 hover:text-bone"
-            }`}
-          >
-            All Equipment
-          </Link>
-          {equipmentSubTabs.map((sub) => {
-            const isActive = type === sub.value;
-            return (
-              <Link
-                key={sub.value}
-                href={`/shop?category=equipment&type=${sub.value}`}
-                className={`rounded-full border px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] ${
-                  isActive
-                    ? "border-crema/70 bg-crema/10 text-crema"
-                    : "border-bone/15 text-bone-dim/80 hover:border-bone/40 hover:text-bone"
-                }`}
-              >
-                {sub.label}
-              </Link>
-            );
-          })}
-        </div>
-      )}
 
       <div className="mt-10">
         {heroProduct && (
