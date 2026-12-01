@@ -54,6 +54,51 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/wholesale" className="hover:text-bone">
+                  Wholesale
+                </Link>
+              </li>
+              <li>
+                <Link href="/custom-coffee-roasting" className="hover:text-bone">
+                  Custom roasting for cafes
+                </Link>
+              </li>
+              <li>
+                <Link href="/coffee-beans-raipur" className="hover:text-bone">
+                  Buy coffee beans in Raipur
+                </Link>
+              </li>
+              <li>
+                <Link href="/espresso-machines-chhattisgarh" className="hover:text-bone">
+                  Espresso machines, Chhattisgarh
+                </Link>
+              </li>
+              <li>
+                <Link href="/brewing-gadgets-dealer-chhattisgarh" className="hover:text-bone">
+                  Brewing Gadgets dealer, Chhattisgarh
+                </Link>
+              </li>
+              <li>
+                <Link href="/coffee-equipment-supplier" className="hover:text-bone">
+                  Coffee equipment supplier
+                </Link>
+              </li>
+              <li>
+                <Link href="/coffee-machine-rental" className="hover:text-bone">
+                  Coffee machine on rent
+                </Link>
+              </li>
+              <li>
+                <Link href="/journal" className="hover:text-bone">
+                  Journal
+                </Link>
+              </li>
+              <li>
+                <a href="https://www.1dm.coffee" className="hover:text-bone">
+                  1DM Cafes
+                </a>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:text-bone">
                   Contact
                 </Link>

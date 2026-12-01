@@ -5,8 +5,9 @@ import { useCart } from "@/context/cart-context";
 
 const NAV_LINKS = [
   { href: "/shop", label: "Shop" },
-  { href: "/shop?category=equipment", label: "Equipment" },
-  { href: "/about", label: "The Genesis" },
+  { href: "/coffee-equipment-supplier", label: "Equipment" },
+  { href: "/coffee-machine-rental", label: "Rent a Machine" },
+  { href: "/wholesale", label: "Wholesale" },
   { href: "/contact", label: "Contact" },
 ];
 
