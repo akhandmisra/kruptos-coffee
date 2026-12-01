@@ -6,6 +6,7 @@ import {
 import { demoProducts, getDemoProduct } from "./demo-data";
 import { Product } from "./types";
 import { accentFor } from "./accent";
+import { equipmentCategoryFromProductType } from "./equipment-categories";
 
 export { isShopifyConfigured };
 export type { Product };
@@ -16,6 +17,7 @@ type ShopifyProductNode = {
   handle: string;
   title: string;
   description: string;
+  productType: string;
   tags: string[];
   priceRange: Product["priceRange"];
   featuredImage: { url: string; altText: string | null } | null;
@@ -23,83 +25,34 @@ type ShopifyProductNode = {
   variants: { nodes: Product["variants"] };
 };
 
-// Tags are matched case-insensitively (Shopify's tag box auto-capitalizes,
-// e.g. "Origin:" instead of "origin:"), and the value is everything after
-// the first colon (so values can safely contain their own colons).
-function findTagValue(tags: string[], prefix: string): string | undefined {
-  const match = tags.find((t) => t.toLowerCase().startsWith(prefix));
-  if (!match) return undefined;
-  const value = match.slice(match.indexOf(":") + 1).trim();
-  return value.length > 0 ? value : undefined;
-}
-
-function decodeHtmlEntities(str: string): string {
-  return str
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;/g, "'");
-}
-
-// NOTE: this catalog's `descriptionHtml` field turned out to be unreliable
-// (some products have it double HTML-entity-escaped from however they were
-// created), so paragraphs are derived from the plain `description` field
-// instead. Shopify's plain-text conversion strips <p> tags without
-// inserting any separator, so two paragraphs can end up glued together as
-// "...detail.Next sentence..." with no space — that collapse always
-// happens at a period immediately followed by a capital letter, so
-// splitting there safely restores real paragraph breaks (joined with
-// \n\n, matching demo-data.ts's convention) instead of the description
-// rendering, and the auto-derived tagline duplicating, one run-on blob.
-function splitIntoParagraphs(text: string): string[] {
-  const decoded = decodeHtmlEntities(text).replace(/\.{2,}/g, ".");
-  return decoded
-    .split(/\n+/)
-    .flatMap((chunk) => chunk.split(/(?<=\.)(?=[A-Z])/))
-    .map((p) => p.trim())
-    .filter(Boolean);
-}
-
-function firstSentence(text: string, maxLen = 140): string {
-  const match = text.match(/^.*?[.!?](?=\s|$)/);
-  const sentence = match ? match[0] : text;
-  return sentence.length > maxLen
-    ? `${sentence.slice(0, maxLen - 1).trimEnd()}…`
-    : sentence;
-}
-
 function mapShopifyProduct(node: ShopifyProductNode): Product {
-  const paragraphs = splitIntoParagraphs(node.description);
-  const description = paragraphs.length
-    ? paragraphs.join("\n\n")
-    : node.description;
-  const tagline = paragraphs.length
-    ? firstSentence(paragraphs[0])
-    : node.description.split("\n")[0]?.slice(0, 120) ?? "";
+  const category = node.tags.includes("equipment")
+    ? "equipment"
+    : node.tags.includes("merch")
+    ? "merch"
+    : "coffee";
 
   return {
     id: node.id,
     handle: node.handle,
     title: node.title,
-    tagline,
-    description,
+    tagline: node.description.split("\n")[0]?.slice(0, 120) ?? "",
+    description: node.description,
     specs: {
-      origin: findTagValue(node.tags, "origin:") ?? "—",
-      process: findTagValue(node.tags, "process:") ?? "—",
-      roast: findTagValue(node.tags, "roast:") ?? "—",
-      notes: findTagValue(node.tags, "notes:") ?? "—",
+      origin: node.tags.find((t) => t.startsWith("origin:"))?.split(":")[1] ?? "—",
+      process: node.tags.find((t) => t.startsWith("process:"))?.split(":")[1] ?? "—",
+      roast: node.tags.find((t) => t.startsWith("roast:"))?.split(":")[1] ?? "—",
+      notes: node.tags.find((t) => t.startsWith("notes:"))?.split(":")[1] ?? "—",
     },
     accent: accentFor(node.handle),
     image: node.featuredImage
       ? { url: node.featuredImage.url, alt: node.featuredImage.altText ?? node.title }
       : null,
-    category: node.tags.includes("equipment")
-      ? "equipment"
-      : node.tags.includes("merch")
-      ? "merch"
-      : "coffee",
+    category,
+    equipmentCategory:
+      category === "equipment"
+        ? equipmentCategoryFromProductType(node.productType)
+        : undefined,
     priceRange: node.priceRange,
     options: node.options,
     variants: node.variants.nodes,

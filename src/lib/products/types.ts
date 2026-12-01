@@ -26,6 +26,20 @@ export type ProductOption = {
   values: string[];
 };
 
+/**
+ * Sub-grouping shown only within the "equipment" category tab on /shop, so
+ * espresso machines, grinders, kettles, brewing equipment, and accessories
+ * don't all pile into one undifferentiated grid. Derived from the Shopify
+ * product's `productType` — see `equipmentCategoryFromProductType()` in
+ * `equipment-categories.ts`.
+ */
+export type EquipmentCategory =
+  | "espresso-machine"
+  | "grinder"
+  | "kettle"
+  | "brewing-equipment"
+  | "accessories";
+
 export type Product = {
   id: string;
   handle: string;
@@ -46,6 +60,8 @@ export type Product = {
   /** Real product photo from Shopify, when one has been uploaded */
   image: { url: string; alt: string } | null;
   category: "coffee" | "merch" | "equipment";
+  /** Only set when category is "equipment". */
+  equipmentCategory?: EquipmentCategory;
   priceRange: { minVariantPrice: Money; maxVariantPrice: Money };
   options: ProductOption[];
   variants: ProductVariant[];

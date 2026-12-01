@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { getAllProducts, getProduct } from "@/lib/products";
 import { ProductSleeve } from "@/components/product-sleeve";
 import { AddToCart } from "@/components/add-to-cart";
-import { getVerifiedMember, isRentalEnabled } from "@/lib/membership/session";
 
 export async function generateStaticParams() {
   const products = await getAllProducts();
@@ -24,23 +23,6 @@ export default async function ProductPage({
   const product = await getProduct(handle);
 
   if (!product) notFound();
-
-  // Shopify products have no distinct tagline field — theirs is auto-derived
-  // from the description's opening sentence (see mapShopifyProduct), so it
-  // would otherwise repeat verbatim as soon as the full description renders
-  // right below it. Demo-mode products have a genuinely distinct, hand-written
-  // tagline, so this only ever suppresses the redundant, derived case.
-  const taglineIsRedundant = product.description
-    .trim()
-    .toLowerCase()
-    .startsWith(product.tagline.replace(/…$/, "").trim().toLowerCase());
-
-  // rentalEnabled doubles as the general "1DM membership program is live"
-  // flag — it gates the Rent option (equipment only) AND the 10% member
-  // discount (every category), so verification status is needed everywhere,
-  // not just on equipment pages.
-  const rentalEnabled = isRentalEnabled();
-  const verifiedMember = rentalEnabled ? await getVerifiedMember() : null;
 
   const specEntries =
     product.category === "coffee"
@@ -67,6 +49,7 @@ export default async function ProductPage({
             title={product.title}
             accent={product.accent}
             category={product.category}
+            equipmentCategory={product.equipmentCategory}
             image={product.image}
           />
         </div>
@@ -82,11 +65,9 @@ export default async function ProductPage({
           <h1 className="mt-2 font-display text-5xl text-bone sm:text-6xl">
             {product.title}
           </h1>
-          {!taglineIsRedundant && (
-            <p className="mt-3 font-sans text-base text-bone-dim">
-              {product.tagline}
-            </p>
-          )}
+          <p className="mt-3 font-sans text-base text-bone-dim">
+            {product.tagline}
+          </p>
 
           <div className="mt-8 space-y-2 whitespace-pre-line font-sans text-sm leading-relaxed text-bone-dim">
             {product.description}
@@ -106,11 +87,7 @@ export default async function ProductPage({
           )}
 
           <div className="mt-8">
-            <AddToCart
-              product={product}
-              rentalEnabled={rentalEnabled}
-              initialVerifiedMemberName={verifiedMember?.name ?? null}
-            />
+            <AddToCart product={product} />
           </div>
         </div>
       </div>

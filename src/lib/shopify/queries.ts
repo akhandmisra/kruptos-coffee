@@ -5,6 +5,7 @@ export const PRODUCT_FRAGMENT = /* GraphQL */ `
     title
     description
     descriptionHtml
+    productType
     tags
     priceRange {
       minVariantPrice {
