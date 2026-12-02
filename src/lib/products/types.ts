@@ -71,6 +71,12 @@ export type Product = {
   category: "coffee" | "merch" | "equipment";
   /** Only set when category is "equipment". */
   equipmentCategory?: EquipmentCategory;
+  /**
+   * Set from a "PreBookRoast:<date>" Shopify tag (e.g. "30 Nov 2026") on a
+   * coffee that's set to pre-book/backorder — shown in the explainer under
+   * the Pre-book button on the product page. Undefined for everything else.
+   */
+  preBookRoastDate?: string;
   priceRange: { minVariantPrice: Money; maxVariantPrice: Money };
   options: ProductOption[];
   variants: ProductVariant[];

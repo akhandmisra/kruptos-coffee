@@ -43,6 +43,12 @@ function mapShopifyProduct(node: ShopifyProductNode): Product {
     ? "merch"
     : "coffee";
 
+  // Optional "PreBookRoast:<date>" tag — shown in the pre-book explainer on
+  // the product page (see add-to-cart.tsx) so the roast date is set per
+  // product in Shopify rather than hardcoded in the component. Absent for
+  // every product that isn't currently in a pre-book/backorder state.
+  const preBookRoastDate = findTagValue(node.tags, "prebookroast");
+
   return {
     id: node.id,
     handle: node.handle,
@@ -64,6 +70,7 @@ function mapShopifyProduct(node: ShopifyProductNode): Product {
       category === "equipment"
         ? equipmentCategoryFromProductType(node.productType)
         : undefined,
+    preBookRoastDate: preBookRoastDate !== "—" ? preBookRoastDate : undefined,
     priceRange: node.priceRange,
     options: node.options,
     variants: node.variants.nodes,

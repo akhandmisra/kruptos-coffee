@@ -189,8 +189,9 @@ export function AddToCart({
       </div>
       {isPreBook && (
         <p className="font-sans text-xs text-bone-dim">
-          This batch has sold out — pre-book now and we&apos;ll ship it as soon as the next
-          roast is ready.
+          Pre-booking for the first batch is live
+          {product.preBookRoastDate ? ` — roasted ${product.preBookRoastDate}` : ""}. Limited
+          bags, so book your coffee now before it&apos;s over.
         </p>
       )}
       {/* Deposits no longer apply under the member-gated rental model — see
