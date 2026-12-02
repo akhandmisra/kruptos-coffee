@@ -89,9 +89,11 @@ export default async function ProductPage({
       priceCurrency: (lowest ?? { price: product.priceRange.minVariantPrice }).price.currencyCode,
       price: (lowest ?? { price: product.priceRange.minVariantPrice }).price.amount,
       itemCondition: "https://schema.org/NewCondition",
-      availability: product.variants.some((v) => v.availableForSale)
+      availability: !product.variants.some((v) => v.availableForSale)
+        ? "https://schema.org/OutOfStock"
+        : product.variants.some((v) => v.availableForSale && !v.currentlyNotInStock)
         ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
+        : "https://schema.org/BackOrder",
       seller: { "@id": `${siteUrl}/#organization` },
     },
   };

@@ -25,6 +25,17 @@ type ShopifyProductNode = {
   variants: { nodes: Product["variants"] };
 };
 
+// Case-insensitive "key:value" tag lookup — some batches tagged products as
+// "origin:..." and others as "Origin:..." (or "Notes:..."), and the old
+// exact-prefix match silently showed "—" for every spec whenever the casing
+// didn't match exactly (e.g. Paradise's "Origin:"/"Process:"/"Roast:"/
+// "Notes:" tags). This matches either casing and returns just the value.
+function findTagValue(tags: string[], key: string): string {
+  const prefix = `${key}:`.toLowerCase();
+  const tag = tags.find((t) => t.toLowerCase().startsWith(prefix));
+  return tag ? tag.slice(prefix.length) : "—";
+}
+
 function mapShopifyProduct(node: ShopifyProductNode): Product {
   const category = node.tags.includes("equipment")
     ? "equipment"
@@ -39,10 +50,10 @@ function mapShopifyProduct(node: ShopifyProductNode): Product {
     tagline: node.description.split("\n")[0]?.slice(0, 120) ?? "",
     description: node.description,
     specs: {
-      origin: node.tags.find((t) => t.startsWith("origin:"))?.split(":")[1] ?? "—",
-      process: node.tags.find((t) => t.startsWith("process:"))?.split(":")[1] ?? "—",
-      roast: node.tags.find((t) => t.startsWith("roast:"))?.split(":")[1] ?? "—",
-      notes: node.tags.find((t) => t.startsWith("notes:"))?.split(":")[1] ?? "—",
+      origin: findTagValue(node.tags, "origin"),
+      process: findTagValue(node.tags, "process"),
+      roast: findTagValue(node.tags, "roast"),
+      notes: findTagValue(node.tags, "notes"),
     },
     accent: accentFor(node.handle),
     image: node.featuredImage

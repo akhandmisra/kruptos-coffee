@@ -60,6 +60,11 @@ export function AddToCart({
   // this mirrors that rule for the price preview shown here.
   const showMemberPrice = rentalEnabled && isVerified && !variant?.rentalPeriod;
 
+  // "Continue selling when out of stock" on the Shopify side — the variant
+  // is purchasable, just not in hand yet, so it gets a Pre-book button and
+  // a short explainer instead of looking like a normal in-stock buy.
+  const isPreBook = !!variant && variant.availableForSale && !!variant.currentlyNotInStock;
+
   const handleAdd = async () => {
     if (!variant) return;
     await addItem(product, variant);
@@ -174,10 +179,20 @@ export function AddToCart({
           {!variant || !variant.availableForSale
             ? "Sold out"
             : added
-            ? "Added"
+            ? isPreBook
+              ? "Pre-booked"
+              : "Added"
+            : isPreBook
+            ? "Pre-book"
             : "Add to crate"}
         </button>
       </div>
+      {isPreBook && (
+        <p className="font-sans text-xs text-bone-dim">
+          This batch has sold out — pre-book now and we&apos;ll ship it as soon as the next
+          roast is ready.
+        </p>
+      )}
       {/* Deposits no longer apply under the member-gated rental model — see
           claude/kruptos-coffee-status.md. Verified members rent with no
           deposit, and non-members never reach a Rent option at all. */}

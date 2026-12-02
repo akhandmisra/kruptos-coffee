@@ -8,6 +8,15 @@ export type ProductVariant = {
   title: string;
   price: Money;
   availableForSale: boolean;
+  /**
+   * True when the variant is sold out but still purchasable — Shopify's
+   * "continue selling when out of stock" backorder state. The product page
+   * shows a "Pre-book" button instead of "Add to crate" when this is set
+   * (and "Sold out" stays reserved for availableForSale === false, i.e.
+   * truly unavailable). Optional so existing demo-data variants don't need
+   * updating; absent/undefined is treated the same as false.
+   */
+  currentlyNotInStock?: boolean;
   selectedOptions: { name: string; value: string }[];
   /**
    * Set on "Rent" variants only. In demo mode this drives the deposit note
