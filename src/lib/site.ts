@@ -13,6 +13,17 @@ export const defaultOgImage = "/images/estate-banner.jpg";
 // 1st-drop/flagship changes. Shared here so both pages always agree.
 export const COFFEE_HERO_HANDLE = "paradise";
 
+// Shopify's own hosted customer account pages (new-style, email-code login —
+// already turned on for this store in Shopify admin). Anyone who's ever
+// checked out can sign in here to see every past order, including pre-books,
+// with zero extra backend work since Shopify already tracks all of that.
+// This is separate from the 1DM membership check (src/lib/membership) —
+// that one only verifies rental/discount eligibility, it was never meant to
+// show order history. Not a Next.js route, so pages link to it with a plain
+// <a>, not next/link. If the store's account URL ever changes (e.g. moving
+// to a custom "account.kruptoscoffee.com" domain), update it only here.
+export const ACCOUNT_URL = "https://shopify.com/85241725153/account";
+
 export const contact = {
   phone: "+91 9179241042",
   phoneHref: "tel:+919179241042",

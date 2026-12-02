@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCart } from "@/context/cart-context";
+import { ACCOUNT_URL } from "@/lib/site";
 
 const NAV_LINKS = [
   { href: "/shop", label: "Shop" },
@@ -17,7 +18,11 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-bone/10 bg-ink/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      {/* gap-6 is a floor, not the usual spacing — justify-between still
+          pushes the logo and Cart to the edges when there's room, but now
+          that "Account" made the middle nav wider, this guarantees a real
+          gap before Cart even when there's no leftover space left to share. */}
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4 sm:px-8">
         <Link href="/" className="flex items-baseline gap-2">
           <span className="font-display text-2xl tracking-wide text-bone sm:text-3xl">
             KRUPTOS
@@ -37,6 +42,17 @@ export function Header() {
               {link.label}
             </Link>
           ))}
+          {/* Shopify's hosted account pages — order history for anyone who's
+              checked out, separate from the 1DM membership check above. Kept
+              inside this nav (not a separate flex sibling) so it gets the
+              same gap-8 rhythm as the other links instead of whatever small
+              leftover space justify-between happens to leave next to Cart. */}
+          <a
+            href={ACCOUNT_URL}
+            className="font-mono text-xs uppercase tracking-[0.2em] text-bone-dim transition-colors hover:text-crema"
+          >
+            Account
+          </a>
         </nav>
 
         <button
@@ -63,6 +79,12 @@ export function Header() {
             {link.label}
           </Link>
         ))}
+        <a
+          href={ACCOUNT_URL}
+          className="whitespace-nowrap font-mono text-xs uppercase tracking-[0.2em] text-bone-dim hover:text-crema"
+        >
+          Account
+        </a>
       </nav>
     </header>
   );
