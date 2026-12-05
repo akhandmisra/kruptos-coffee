@@ -33,6 +33,22 @@ export const ANNOUNCEMENT_BAR_MESSAGE =
   "PARADISE — SECOND DROP: PRE-BOOKING LIVE  ▪  30 PACKETS ONLY  ▪  ROAST DATE TO BE ANNOUNCED";
 export const ANNOUNCEMENT_BAR_HREF = "/products/paradise";
 
+// Handles covered by the "First Order — 10% Off" automatic discount set up
+// in Shopify (Discounts admin), scoped there to customers with 0 past
+// orders — Shopify applies and shows it at checkout on its own, with no
+// code needed for that part. This list only drives the heads-up note in
+// the cart drawer/page below, so it stays in sync if the discount's
+// product list ever changes. Each of these products also carries an
+// "Announcement:" tag (see product page callout) advertising the same
+// thing on its own page.
+export const FIRST_ORDER_DISCOUNT_HANDLES = [
+  "stairway-to-heaven",
+  "little-wing",
+  "thunderstruck",
+];
+export const FIRST_ORDER_DISCOUNT_NOTE =
+  "First order? 10% off is applied automatically at checkout for new customers.";
+
 export const contact = {
   phone: "+91 9179241042",
   phoneHref: "tel:+919179241042",

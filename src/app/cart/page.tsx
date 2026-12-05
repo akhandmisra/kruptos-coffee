@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCart } from "@/context/cart-context";
 import { formatMoney } from "@/lib/format";
 import { useState } from "react";
+import { FIRST_ORDER_DISCOUNT_HANDLES, FIRST_ORDER_DISCOUNT_NOTE } from "@/lib/site";
 
 export default function CartPage() {
   const {
@@ -17,6 +18,9 @@ export default function CartPage() {
     checkoutUrl,
   } = useCart();
   const [showNotice, setShowNotice] = useState(false);
+  const hasFirstOrderDiscountItem = lines.some((line) =>
+    FIRST_ORDER_DISCOUNT_HANDLES.includes(line.productHandle)
+  );
 
   const handleCheckout = () => {
     if (liveMode && checkoutUrl) {
@@ -127,6 +131,11 @@ export default function CartPage() {
               <p className="mb-4 rounded-sm border border-crema/30 bg-crema/10 px-3 py-2 font-sans text-xs text-crema">
                 Checkout isn&apos;t connected yet — this store is still in
                 setup.
+              </p>
+            )}
+            {hasFirstOrderDiscountItem && (
+              <p className="mb-4 rounded-sm border border-crema/30 bg-crema/10 px-3 py-2 font-sans text-xs text-crema">
+                {FIRST_ORDER_DISCOUNT_NOTE}
               </p>
             )}
             <div className="mb-4 space-y-1">

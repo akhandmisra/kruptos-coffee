@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/cart-context";
 import { formatMoney } from "@/lib/format";
+import { FIRST_ORDER_DISCOUNT_HANDLES, FIRST_ORDER_DISCOUNT_NOTE } from "@/lib/site";
 
 export function CartDrawer() {
   const {
@@ -19,6 +20,9 @@ export function CartDrawer() {
     checkoutUrl,
   } = useCart();
   const [showNotice, setShowNotice] = useState(false);
+  const hasFirstOrderDiscountItem = lines.some((line) =>
+    FIRST_ORDER_DISCOUNT_HANDLES.includes(line.productHandle)
+  );
 
   if (!isOpen) return null;
 
@@ -136,6 +140,11 @@ export function CartDrawer() {
               Checkout isn&apos;t connected yet — this store is still in
               setup. Once Shopify + payments are live, this button will take
               you straight to checkout.
+            </p>
+          )}
+          {hasFirstOrderDiscountItem && (
+            <p className="mb-4 rounded-sm border border-crema/30 bg-crema/10 px-3 py-2 font-sans text-xs text-crema">
+              {FIRST_ORDER_DISCOUNT_NOTE}
             </p>
           )}
           <div className="mb-4 space-y-1">
