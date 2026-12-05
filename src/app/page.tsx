@@ -110,22 +110,22 @@ export default async function HomePage() {
 
             <div className="flex flex-col justify-center gap-5">
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-rust">
-                The 1st Drop · Strictly 30 Packets
+                The 2nd Drop · Strictly 30 Packets
               </p>
               <h2 className="font-display text-5xl leading-[0.9] text-bone sm:text-6xl">
                 {launch.title}.
               </h2>
               <p className="max-w-md font-sans text-base text-bone-dim sm:text-lg">
                 A Coldplay tribute and Kruptos&apos;s first exclusive
-                competition lot — an 86.25-cup, 100% Arabica Selection 13
+                competition lot — an 88-cup, 100% Arabica Selection 13
                 from Mooleh Manay Estate, Coorg, natural process with
                 carbonic maceration, roasted light. Strawberry, guava, melon
                 and lychee up front; cranberry and bubblegum as it cools.
               </p>
               <p className="max-w-md font-sans text-sm text-bone-dim">
-                This is the rarest thing we&apos;ve ever bagged — thirty
-                packets, 250&nbsp;g whole beans only. Once they&apos;re gone,
-                the next drop opens as a waitlist, first come, first served.
+                The first lot sold out fast — this second drop is
+                pre-booking now, thirty packets, 250&nbsp;g whole beans only,
+                roast date to be announced.
               </p>
               <div className="mt-2 flex items-center gap-5">
                 <span className="font-mono text-lg text-bone">

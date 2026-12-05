@@ -121,7 +121,7 @@ export default async function CoffeeBeansPage() {
 
       {heroCoffee && (
         <section className="mt-20">
-          <CoffeeHero product={heroCoffee} badge="1st Drop · 30 Packets Only" />
+          <CoffeeHero product={heroCoffee} badge="2nd Drop · 30 Packets Only" />
         </section>
       )}
 

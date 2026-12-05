@@ -82,7 +82,7 @@ export default async function ShopPage({
 
       <div className="mt-10">
         {heroProduct && (
-          <CoffeeHero product={heroProduct} badge="1st Drop · 30 Packets Only" />
+          <CoffeeHero product={heroProduct} badge="2nd Drop · 30 Packets Only" />
         )}
         {(!heroProduct || gridProducts.length > 0) && (
           <ProductGrid products={gridProducts} />
