@@ -65,6 +65,16 @@ export function AddToCart({
   // a short explainer instead of looking like a normal in-stock buy.
   const isPreBook = !!variant && variant.availableForSale && !!variant.currentlyNotInStock;
 
+  // The roast date comes from the "PreBookRoast:<date>" Shopify tag (see
+  // src/lib/products/index.ts) — "TBD" is how a pre-book round with no
+  // confirmed roast date yet is tagged (e.g. a second lot opened right
+  // after the first sold out, before the next roast is scheduled).
+  const roastDateLabel = !product.preBookRoastDate
+    ? null
+    : product.preBookRoastDate.trim().toUpperCase() === "TBD"
+    ? "roast date to be announced"
+    : `roasted ${product.preBookRoastDate}`;
+
   const handleAdd = async () => {
     if (!variant) return;
     await addItem(product, variant);
@@ -189,9 +199,8 @@ export function AddToCart({
       </div>
       {isPreBook && (
         <p className="font-sans text-xs text-bone-dim">
-          Pre-booking for the first batch is live
-          {product.preBookRoastDate ? ` — roasted ${product.preBookRoastDate}` : ""}. Limited
-          bags, so book your coffee now before it&apos;s over.
+          Pre-booking is live{roastDateLabel ? ` — ${roastDateLabel}` : ""}.
+          Limited bags, so book your coffee now before it&apos;s over.
         </p>
       )}
       {/* Deposits no longer apply under the member-gated rental model — see
