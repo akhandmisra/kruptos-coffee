@@ -77,6 +77,13 @@ export type Product = {
    * the Pre-book button on the product page. Undefined for everything else.
    */
   preBookRoastDate?: string;
+  /**
+   * Set from an "Announcement:<text>" Shopify tag — a short, time-sensitive
+   * line (a drop, a restock, a limited run) shown in a highlighted callout
+   * right at the top of the product page, instead of being buried inside
+   * the full description paragraph. Undefined for everything else.
+   */
+  announcement?: string;
   priceRange: { minVariantPrice: Money; maxVariantPrice: Money };
   options: ProductOption[];
   variants: ProductVariant[];

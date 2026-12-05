@@ -9,6 +9,7 @@ import "@fontsource/space-mono/700.css";
 import "./globals.css";
 import { CartProvider } from "@/context/cart-context";
 import { isShopifyConfigured } from "@/lib/shopify/client";
+import { AnnouncementBar } from "@/components/announcement-bar";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { CartDrawer } from "@/components/cart-drawer";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }}
         />
         <CartProvider liveMode={isShopifyConfigured}>
+          <AnnouncementBar />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

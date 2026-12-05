@@ -55,6 +55,13 @@ body {
   .animate-in {
     animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
+
+  /* Site-wide announcement ticker (see announcement-bar.tsx). With motion
+     reduced, this rule is simply skipped — the track sits still and the
+     parent's overflow-hidden just shows the first lap, no scrolling. */
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
 }
 
 @keyframes fade-up {
@@ -65,5 +72,14 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }

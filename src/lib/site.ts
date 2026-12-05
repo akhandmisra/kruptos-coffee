@@ -24,6 +24,15 @@ export const COFFEE_HERO_HANDLE = "paradise";
 // to a custom "account.kruptoscoffee.com" domain), update it only here.
 export const ACCOUNT_URL = "https://shopify.com/85241725153/account";
 
+// The single line that scrolls in the bold bar above the header on every
+// page (see src/components/announcement-bar.tsx) — a Mokobara-style running
+// ticker for whatever the current headline promo is. Swap this one string
+// (and ANNOUNCEMENT_BAR_HREF below) when Paradise's second lot sells out or
+// something else takes its spot; nothing else needs to change.
+export const ANNOUNCEMENT_BAR_MESSAGE =
+  "PARADISE — SECOND DROP: PRE-BOOKING LIVE  ▪  30 PACKETS ONLY  ▪  ROAST DATE TO BE ANNOUNCED";
+export const ANNOUNCEMENT_BAR_HREF = "/products/paradise";
+
 export const contact = {
   phone: "+91 9179241042",
   phoneHref: "tel:+919179241042",

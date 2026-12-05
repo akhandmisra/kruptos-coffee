@@ -49,6 +49,12 @@ function mapShopifyProduct(node: ShopifyProductNode): Product {
   // every product that isn't currently in a pre-book/backorder state.
   const preBookRoastDate = findTagValue(node.tags, "prebookroast");
 
+  // Optional "Announcement:<text>" tag — a highlighted callout at the top of
+  // the product page (see the product page component) for anything
+  // time-sensitive: a new drop, a restock, a limited run. Separate from the
+  // description so it doesn't need parsing out of a paragraph of prose.
+  const announcement = findTagValue(node.tags, "announcement");
+
   return {
     id: node.id,
     handle: node.handle,
@@ -71,6 +77,7 @@ function mapShopifyProduct(node: ShopifyProductNode): Product {
         ? equipmentCategoryFromProductType(node.productType)
         : undefined,
     preBookRoastDate: preBookRoastDate !== "—" ? preBookRoastDate : undefined,
+    announcement: announcement !== "—" ? announcement : undefined,
     priceRange: node.priceRange,
     options: node.options,
     variants: node.variants.nodes,

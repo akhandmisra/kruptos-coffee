@@ -127,6 +127,17 @@ export default async function ProductPage({
             {product.tagline}
           </p>
 
+          {product.announcement && (
+            <div className="mt-6 rounded-lg border border-crema/40 bg-crema/10 px-4 py-3">
+              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-crema">
+                Live Update
+              </p>
+              <p className="mt-1 font-sans text-sm font-semibold text-bone">
+                {product.announcement}
+              </p>
+            </div>
+          )}
+
           <div className="mt-8 space-y-2 whitespace-pre-line font-sans text-sm leading-relaxed text-bone-dim">
             {product.description}
           </div>
