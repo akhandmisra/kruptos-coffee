@@ -53,7 +53,7 @@ export const contact = {
   phone: "+91 9179241042",
   phoneHref: "tel:+919179241042",
   whatsappHref: (text: string) => `https://wa.me/919179241042?text=${encodeURIComponent(text)}`,
-  email: "hello@1dollarmoffee.com",
+  email: "hello@kruptoscoffee.com",
   cafesUrl: "https://www.1dm.coffee/locations",
 };
 
