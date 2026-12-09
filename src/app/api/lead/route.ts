@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   }
 
   const from = process.env.MEMBERSHIP_EMAIL_FROM?.trim() || "Kruptos Coffee <onboarding@resend.dev>";
-  const to = (process.env.LEAD_TO_EMAIL?.trim() || "1dollarmoffee@gmail.com").split(",").map((s) => s.trim());
+  const to = (process.env.LEAD_TO_EMAIL?.trim() || "hello@kruptoscoffee.com").split(",").map((s) => s.trim());
 
   const rows: [string, string][] = [
     ["Interested in", lead.interest || "—"],
