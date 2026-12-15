@@ -33,7 +33,7 @@ export function ProductCard({ product }: { product: Product }) {
           <h3 className="font-sans text-base font-semibold text-bone group-hover:text-crema">
             {product.title}
           </h3>
-          <p className="mt-1 font-sans text-sm text-bone-dim">
+          <p className="mt-1 line-clamp-2 font-sans text-sm text-bone-dim">
             {product.tagline}
           </p>
           {product.tribute && (

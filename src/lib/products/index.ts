@@ -37,6 +37,20 @@ function findTagValue(tags: string[], key: string): string {
   return tag ? tag.slice(prefix.length) : "—";
 }
 
+// Shopify product descriptions are full marketing copy, not card captions —
+// the card tagline is an excerpt of the first line. A plain character slice
+// can land mid-word ("...with a refu"), which reads as broken rather than
+// trimmed. This backs off to the last whole word and marks the cut with an
+// ellipsis, so a long description always excerpts cleanly.
+function excerptTagline(text: string, maxLen = 100): string {
+  const firstLine = text.split("\n")[0]?.trim() ?? "";
+  if (firstLine.length <= maxLen) return firstLine;
+  const cut = firstLine.slice(0, maxLen);
+  const lastSpace = cut.lastIndexOf(" ");
+  const trimmed = lastSpace > maxLen * 0.4 ? cut.slice(0, lastSpace) : cut;
+  return `${trimmed.replace(/[\s,;:.\-–—]+$/, "")}…`;
+}
+
 function mapShopifyProduct(node: ShopifyProductNode): Product {
   const category = node.tags.includes("equipment")
     ? "equipment"
@@ -64,7 +78,7 @@ function mapShopifyProduct(node: ShopifyProductNode): Product {
     id: node.id,
     handle: node.handle,
     title: node.title,
-    tagline: node.description.split("\n")[0]?.slice(0, 120) ?? "",
+    tagline: excerptTagline(node.description),
     description: node.description,
     specs: {
       origin: findTagValue(node.tags, "origin"),
