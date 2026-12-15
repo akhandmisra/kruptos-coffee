@@ -1,5 +1,7 @@
 import { Product } from "./types";
 
+const tribute = (song: string, artist: string, year: string) => ({ song, artist, year });
+
 const inr = (amount: string) => ({ amount, currencyCode: "INR" });
 
 function coffeeVariants(
@@ -88,6 +90,7 @@ const coffees: Product[] = [
     accent: "#B4472B",
     image: null,
     category: "coffee",
+    tribute: tribute("Breathe (In the Air)", "Pink Floyd", "1973"),
     variants: coffeeVariants("dark-side", "525", "950"),
     options: coffeeOptions,
     priceRange: priceRange(coffeeVariants("dark-side", "525", "950")),
@@ -148,6 +151,7 @@ const coffees: Product[] = [
     accent: "#8A6FB0",
     image: null,
     category: "coffee",
+    tribute: tribute("Only Shallow", "My Bloody Valentine", "1991"),
     variants: coffeeVariants("loveless", "560", "1020"),
     options: coffeeOptions,
     priceRange: priceRange(coffeeVariants("loveless", "560", "1020")),
@@ -168,6 +172,7 @@ const coffees: Product[] = [
     accent: "#1F1B18",
     image: null,
     category: "coffee",
+    tribute: tribute("Lovesong", "The Cure", "1989"),
     variants: coffeeVariants("disintegration", "525", "950"),
     options: coffeeOptions,
     priceRange: priceRange(coffeeVariants("disintegration", "525", "950")),
@@ -188,6 +193,7 @@ const coffees: Product[] = [
     accent: "#D98C3C",
     image: null,
     category: "coffee",
+    tribute: tribute("Reckoner", "Radiohead", "2007"),
     variants: coffeeVariants("in-rainbows", "595", "1100"),
     options: coffeeOptions,
     priceRange: priceRange(coffeeVariants("in-rainbows", "595", "1100")),

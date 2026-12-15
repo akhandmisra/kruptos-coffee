@@ -57,6 +57,11 @@ export function CoffeeHero({
           >
             {product.title}
           </h2>
+          {product.tribute && (
+            <p className="-mt-2 font-mono text-xs uppercase tracking-[0.15em] text-slate">
+              ♪ A tribute to &ldquo;{product.tribute.song}&rdquo; — {product.tribute.artist}
+            </p>
+          )}
           <p className="max-w-sm font-sans text-sm text-bone-dim">
             {product.tagline}
           </p>

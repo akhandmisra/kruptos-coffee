@@ -83,3 +83,48 @@ body {
     transform: translateX(-50%);
   }
 }
+
+/* The record itself — shared between the shop sleeve's vinyl peek and the
+   product page's "Now Playing" tribute player, so both read as the same
+   physical object. Plain radial-gradient grooves, no image asset needed. */
+.vinyl-groove {
+  background: radial-gradient(
+    circle at center,
+    transparent 0,
+    transparent 18%,
+    #000 18.5%,
+    #111 19%,
+    #000 38%,
+    #111 38.5%,
+    #000 60%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vinyl-spin {
+    animation: vinyl-spin 2.6s linear infinite;
+  }
+
+  .eq-bar {
+    animation: eq-bounce 0.9s ease-in-out infinite;
+  }
+}
+
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Each bar gets its own inline animation-delay/duration from the component
+   so the row doesn't pulse in lockstep — this keyframe just defines the
+   up-down motion every bar shares. */
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}

@@ -1,3 +1,7 @@
+import { Tribute } from "./tribute";
+
+export type { Tribute };
+
 export type Money = {
   amount: string;
   currencyCode: string;
@@ -84,6 +88,14 @@ export type Product = {
    * the full description paragraph. Undefined for everything else.
    */
   announcement?: string;
+  /**
+   * Set from a "Tribute:<Song> — <Artist> (<Year>)" Shopify tag — every
+   * Kruptos coffee is named after and roasted as a tribute to a song, and
+   * this is the structured form of that (see src/lib/products/tribute.ts).
+   * Drives the "Now Playing" tribute card on the product page. Undefined
+   * for equipment/merch and for any coffee that hasn't been tagged yet.
+   */
+  tribute?: Tribute;
   priceRange: { minVariantPrice: Money; maxVariantPrice: Money };
   options: ProductOption[];
   variants: ProductVariant[];

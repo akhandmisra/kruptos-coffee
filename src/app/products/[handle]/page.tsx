@@ -2,8 +2,10 @@ import { notFound } from "next/navigation";
 import { getAllProducts, getProduct } from "@/lib/products";
 import { ProductSleeve } from "@/components/product-sleeve";
 import { AddToCart } from "@/components/add-to-cart";
+import { TributePlayer } from "@/components/tribute-player";
 import { getVerifiedMember, isRentalEnabled } from "@/lib/membership/session";
 import { siteUrl } from "@/lib/site";
+import { findTributeTrack } from "@/lib/spotify";
 
 export async function generateStaticParams() {
   const products = await getAllProducts();
@@ -38,6 +40,14 @@ export default async function ProductPage({
   const product = await getProduct(handle);
 
   if (!product) notFound();
+
+  // Server-side so the API credentials never reach the browser — resolves
+  // to null (hiding the embed, not the card) whenever Spotify isn't
+  // configured yet or the lookup comes up empty. See src/lib/spotify.ts.
+  const tributeTrack =
+    product.category === "coffee" && product.tribute
+      ? await findTributeTrack(product.tribute.song, product.tribute.artist)
+      : null;
 
   const specEntries =
     product.category === "coffee"
@@ -136,6 +146,14 @@ export default async function ProductPage({
                 {product.announcement}
               </p>
             </div>
+          )}
+
+          {product.tribute && (
+            <TributePlayer
+              tribute={product.tribute}
+              accent={product.accent}
+              trackId={tributeTrack?.id ?? null}
+            />
           )}
 
           <div className="mt-8 space-y-2 whitespace-pre-line font-sans text-sm leading-relaxed text-bone-dim">

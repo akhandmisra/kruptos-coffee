@@ -7,6 +7,7 @@ import { demoProducts, getDemoProduct } from "./demo-data";
 import { Product } from "./types";
 import { accentFor } from "./accent";
 import { equipmentCategoryFromProductType } from "./equipment-categories";
+import { parseTribute } from "./tribute";
 
 export { isShopifyConfigured };
 export type { Product };
@@ -55,6 +56,10 @@ function mapShopifyProduct(node: ShopifyProductNode): Product {
   // description so it doesn't need parsing out of a paragraph of prose.
   const announcement = findTagValue(node.tags, "announcement");
 
+  // Optional "Tribute:<Song> — <Artist> (<Year>)" tag — see tribute.ts.
+  const tributeRaw = findTagValue(node.tags, "tribute");
+  const tribute = tributeRaw !== "—" ? parseTribute(tributeRaw) : undefined;
+
   return {
     id: node.id,
     handle: node.handle,
@@ -78,6 +83,7 @@ function mapShopifyProduct(node: ShopifyProductNode): Product {
         : undefined,
     preBookRoastDate: preBookRoastDate !== "—" ? preBookRoastDate : undefined,
     announcement: announcement !== "—" ? announcement : undefined,
+    tribute,
     priceRange: node.priceRange,
     options: node.options,
     variants: node.variants.nodes,
